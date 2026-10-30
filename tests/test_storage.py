@@ -5,12 +5,14 @@ DynamoWidgetStore.to_item paths: optional fields present/absent, attribute value
 attribute name reserved/not reserved.
 save(): success path (request sent to AWS) and error path (ClientError propagates).
 """
+import io
 import json
 import logging
 from unittest.mock import Mock
 
 import pytest
 from botocore.exceptions import ClientError
+from botocore.response import StreamingBody
 from botocore.stub import ANY
 
 from consumer.models import Widget
@@ -18,6 +20,11 @@ from consumer.storage import DynamoWidgetStore, S3WidgetStore, owner_key_part, s
 
 WIDGET = Widget(id="w-1", owner="Mary Matthews", label="CI", description="desc",
                 other_attributes={"color": "red", "width-unit": "cm"})
+
+
+def _body(text):
+    data = text.encode("utf-8")
+    return StreamingBody(io.BytesIO(data), len(data))
 
 
 @pytest.mark.parametrize("owner, expected", [
@@ -65,6 +72,60 @@ def test_s3_store_propagates_errors(s3_stub):
 
     with pytest.raises(ClientError):
         S3WidgetStore(client, "web").save(WIDGET)
+
+
+S3_KEY = {"Bucket": "web", "Key": "widgets/mary-matthews/w-1"}
+
+
+def test_s3_get_returns_stored_widget(s3_stub):
+    client, stub = s3_stub
+    stub.add_response("get_object", {"Body": _body(WIDGET.to_json())}, S3_KEY)
+
+    widget = S3WidgetStore(client, "web").get("Mary Matthews", "w-1")
+
+    assert widget == WIDGET
+
+
+@pytest.mark.parametrize("code", ["NoSuchKey", "404"])
+def test_s3_get_returns_none_when_missing(s3_stub, code):
+    client, stub = s3_stub
+    stub.add_client_error("get_object", service_error_code=code, http_status_code=404,
+                          expected_params=S3_KEY)
+
+    assert S3WidgetStore(client, "web").get("Mary Matthews", "w-1") is None
+
+
+def test_s3_get_propagates_other_errors(s3_stub):
+    client, stub = s3_stub
+    stub.add_client_error("get_object", service_error_code="AccessDenied", http_status_code=403)
+
+    with pytest.raises(ClientError):
+        S3WidgetStore(client, "web").get("Mary Matthews", "w-1")
+
+
+def test_s3_delete_existing_widget(s3_stub):
+    client, stub = s3_stub
+    stub.add_response("head_object", {}, S3_KEY)
+    stub.add_response("delete_object", {}, S3_KEY)
+
+    assert S3WidgetStore(client, "web").delete("Mary Matthews", "w-1") is True
+
+
+def test_s3_delete_missing_widget_returns_false_without_deleting(s3_stub):
+    client, stub = s3_stub
+    stub.add_client_error("head_object", service_error_code="404", http_status_code=404,
+                          expected_params=S3_KEY)
+
+    assert S3WidgetStore(client, "web").delete("Mary Matthews", "w-1") is False
+    # The fixture fails the test if delete_object were called (no response queued).
+
+
+def test_s3_delete_propagates_other_errors(s3_stub):
+    client, stub = s3_stub
+    stub.add_client_error("head_object", service_error_code="403", http_status_code=403)
+
+    with pytest.raises(ClientError):
+        S3WidgetStore(client, "web").delete("Mary Matthews", "w-1")
 
 
 # ---- DynamoWidgetStore ----
@@ -137,3 +198,68 @@ def test_dynamo_store_propagates_errors(ddb_stub):
 
     with pytest.raises(ClientError):
         DynamoWidgetStore(client, "widgets").save(WIDGET)
+
+
+DDB_KEY = {"TableName": "widgets", "Key": {"id": {"S": "w-1"}}}
+
+
+@pytest.mark.parametrize("widget", [
+    WIDGET,
+    Widget(id="w-1", owner="Sue Smith"),
+    Widget(id="w-1", owner="Sue Smith", label="", other_attributes={"note": ""}),
+])
+def test_dynamo_from_item_round_trips_to_item(widget):
+    assert DynamoWidgetStore.from_item(DynamoWidgetStore.to_item(widget)) == widget
+
+
+def test_dynamo_from_item_reads_non_string_attributes():
+    item = {"id": {"S": "w-1"}, "owner": {"S": "Sue Smith"}, "size": {"N": "5"}}
+
+    widget = DynamoWidgetStore.from_item(item)
+
+    assert widget == Widget(id="w-1", owner="Sue Smith", other_attributes={"size": "5"})
+
+
+def test_dynamo_get_returns_stored_widget(ddb_stub):
+    client, stub = ddb_stub
+    stub.add_response("get_item", {"Item": DynamoWidgetStore.to_item(WIDGET)}, DDB_KEY)
+
+    widget = DynamoWidgetStore(client, "widgets").get("Mary Matthews", "w-1")
+
+    assert widget == WIDGET
+
+
+def test_dynamo_get_returns_none_when_missing(ddb_stub):
+    client, stub = ddb_stub
+    stub.add_response("get_item", {}, DDB_KEY)
+
+    assert DynamoWidgetStore(client, "widgets").get("Mary Matthews", "w-1") is None
+
+
+@pytest.mark.parametrize("response, expected", [
+    ({"Attributes": DynamoWidgetStore.to_item(WIDGET)}, True),  # item existed
+    ({}, False),                                                 # nothing to delete
+])
+def test_dynamo_delete(ddb_stub, response, expected):
+    client, stub = ddb_stub
+    stub.add_response("delete_item", response, {**DDB_KEY, "ReturnValues": "ALL_OLD"})
+
+    assert DynamoWidgetStore(client, "widgets").delete("Mary Matthews", "w-1") is expected
+
+
+def test_dynamo_get_propagates_errors(ddb_stub):
+    client, stub = ddb_stub
+    stub.add_client_error("get_item", service_error_code="ResourceNotFoundException",
+                          http_status_code=400)
+
+    with pytest.raises(ClientError):
+        DynamoWidgetStore(client, "widgets").get("Mary Matthews", "w-1")
+
+
+def test_dynamo_delete_propagates_errors(ddb_stub):
+    client, stub = ddb_stub
+    stub.add_client_error("delete_item", service_error_code="ResourceNotFoundException",
+                          http_status_code=400)
+
+    with pytest.raises(ClientError):
+        DynamoWidgetStore(client, "widgets").delete("Mary Matthews", "w-1")

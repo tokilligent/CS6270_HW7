@@ -18,6 +18,12 @@ class FakeStore(WidgetStore):
     def save(self, widget):
         self.widgets[widget.id] = widget
 
+    def get(self, owner, widget_id):
+        return self.widgets.get(widget_id)
+
+    def delete(self, owner, widget_id):
+        return self.widgets.pop(widget_id, None) is not None
+
 
 class FakeClock:
     """A clock that advances only when sleep() is called."""
