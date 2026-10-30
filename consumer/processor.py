@@ -27,11 +27,14 @@ class RequestProcessor:
         self._store.save(request.to_widget())
 
     def _update(self, request: WidgetRequest) -> None:
-        # HW7: add WidgetStore.get, apply the changes, then save.
-        logger.warning("Update requests are not supported yet; skipped request %s",
-                       request.request_id)
+        widget = self._store.get(request.owner, request.widget_id)
+        if widget is None:
+            logger.warning("Cannot update widget %s (request %s): it does not exist",
+                           request.widget_id, request.request_id)
+            return
+        self._store.save(widget.apply_update(request))
 
     def _delete(self, request: WidgetRequest) -> None:
-        # HW7: add WidgetStore.delete, warn if the widget did not exist.
-        logger.warning("Delete requests are not supported yet; skipped request %s",
-                       request.request_id)
+        if not self._store.delete(request.owner, request.widget_id):
+            logger.warning("Cannot delete widget %s (request %s): it does not exist",
+                           request.widget_id, request.request_id)
