@@ -26,10 +26,10 @@ and a fake clock.
 ## Design
 | Module | Responsibility |
 |---|---|
-| `models.py` | `WidgetRequest`, `Widget`; `parse_request()` parses JSON and validates against the Appendix A schema (jsonschema) |
+| `models.py` | `WidgetRequest`, `Widget`; `parse_request()` parses JSON and validates against the Appendix A schema (jsonschema); `Widget.apply_update()` applies the update rules |
 | `sources.py` | `RequestSource` interface; `S3RequestSource` lists one key (smallest first), gets it, deletes it |
-| `storage.py` | `WidgetStore` interface; `S3WidgetStore` (JSON at `widgets/{owner}/{id}`), `DynamoWidgetStore` (one attribute per property) |
-| `processor.py` | `RequestProcessor` dispatches create/update/delete to handlers; update/delete are logged and skipped until HW7 |
+| `storage.py` | `WidgetStore` interface (`save`/`get`/`delete`); `S3WidgetStore` (JSON at `widgets/{owner}/{id}`), `DynamoWidgetStore` (one attribute per property) |
+| `processor.py` | `RequestProcessor` dispatches create/update/delete to handlers; update and delete log a warning if the widget does not exist |
 | `loop.py` | `Consumer` polling loop: get request → process → repeat; wait `--poll-interval` (100 ms) when there's none |
 | `cli.py` | click command-line parsing, logging setup, and wiring of the concrete source/store |
 
@@ -38,6 +38,11 @@ add a new `RequestSource` subclass and choose it in `cli.build_source`; nothing 
 function and clock are injected, so the loop can be unit tested without waiting in real time.
 
 Libraries used: boto3 (AWS), click (CLI), jsonschema + json (parsing/validation), logging (log file), pytest.
+
+## Update rules
+For each property in an update request: missing or `null` leaves it unchanged; `""` sets
+`label`/`description` to null or removes an other attribute; any other value replaces (or adds) it.
+A widget's `id` and `owner` never change.
 
 ## System test logs
 `logs/producer-*.log` and `logs/consumer-*.log`: one run storing widgets in S3 and one storing them in DynamoDB.
