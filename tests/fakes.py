@@ -6,9 +6,13 @@ from consumer.storage import WidgetStore
 class FakeSource(RequestSource):
     def __init__(self, requests=()):
         self.requests = list(requests)
+        self.completed = []
 
     def next_request(self):
         return self.requests.pop(0) if self.requests else None
+
+    def complete(self, raw):
+        self.completed.append(raw.source_id)
 
 
 class FakeStore(WidgetStore):

@@ -1,6 +1,9 @@
 """Unit tests for consumer.loop.Consumer.
 
-poll_once paths: no request; valid request; invalid request; retrieval error; processing error.
+poll_once paths: no request; valid request; invalid request; retrieval error; processing error;
+error while completing (removing) the request.
+complete() is called for valid and invalid requests, but not after a processing error
+(so a queue redelivers the message).
 run loop boundaries: zero iterations, exactly one, many; each stop condition; idle timer reset.
 A fake clock advances only when the consumer sleeps, so times are exact and tests are instant.
 """
@@ -91,11 +94,13 @@ def test_poll_once_processes_exactly_one_request(clock):
     assert consumer.stats == ConsumerStats(processed=1, failed=0)
     assert list(store.widgets) == ["a"]
     assert source.requests == [_raw("b")]
+    assert source.completed == ["a"]
 
 
 def test_poll_once_with_invalid_request(clock, caplog):
     store = FakeStore()
-    consumer = _consumer(FakeSource([RawRequest("bad-key", "{oops")]), store, clock)
+    source = FakeSource([RawRequest("bad-key", "{oops")])
+    consumer = _consumer(source, store, clock)
 
     with caplog.at_level(logging.ERROR):
         got_request = consumer.poll_once()
@@ -104,6 +109,7 @@ def test_poll_once_with_invalid_request(clock, caplog):
     assert consumer.stats == ConsumerStats(processed=0, failed=1)
     assert store.widgets == {}
     assert len(caplog.records) == 1 and "bad-key" in caplog.records[0].getMessage()
+    assert source.completed == ["bad-key"]
 
 
 @pytest.mark.parametrize("error", AWS_ERRORS)
@@ -122,7 +128,8 @@ def test_poll_once_with_retrieval_error(clock, caplog, error):
 @pytest.mark.parametrize("error", AWS_ERRORS)
 def test_poll_once_with_processing_error(clock, caplog, error):
     store = ErrorStore(error)
-    consumer = _consumer(FakeSource([_raw("a")]), store, clock)
+    source = FakeSource([_raw("a")])
+    consumer = _consumer(source, store, clock)
 
     with caplog.at_level(logging.ERROR):
         got_request = consumer.poll_once()
@@ -131,6 +138,25 @@ def test_poll_once_with_processing_error(clock, caplog, error):
     assert consumer.stats == ConsumerStats(processed=0, failed=1)
     assert store.widgets == {}
     assert len(caplog.records) == 1 and "a" in caplog.records[0].getMessage()
+    assert source.completed == []  # left for redelivery
+
+
+@pytest.mark.parametrize("error", AWS_ERRORS)
+def test_poll_once_with_complete_error(clock, caplog, error):
+    class FailingCompleteSource(FakeSource):
+        def complete(self, raw):
+            raise error
+
+    store = FakeStore()
+    consumer = _consumer(FailingCompleteSource([_raw("a")]), store, clock)
+
+    with caplog.at_level(logging.ERROR):
+        got_request = consumer.poll_once()
+
+    assert got_request is True
+    assert consumer.stats == ConsumerStats(processed=1, failed=0)
+    assert list(store.widgets) == ["a"]
+    assert len(caplog.records) == 1 and "remove" in caplog.records[0].getMessage()
 
 
 # ---- run ----

@@ -4,10 +4,11 @@ import sys
 
 import boto3
 import click
+from botocore.exceptions import BotoCoreError, ClientError
 
 from .loop import Consumer
 from .processor import RequestProcessor
-from .sources import RequestSource, S3RequestSource
+from .sources import RequestSource, S3RequestSource, SqsRequestSource
 from .storage import DynamoWidgetStore, S3WidgetStore, WidgetStore
 
 logger = logging.getLogger("consumer")
@@ -27,7 +28,9 @@ def configure_logging(log_file: str, level: str) -> None:
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
-def build_source(session, request_bucket: str) -> RequestSource:
+def build_source(session, request_bucket=None, request_queue=None) -> RequestSource:
+    if request_queue:
+        return SqsRequestSource(session.client("sqs"), request_queue)
     return S3RequestSource(session.client("s3"), request_bucket)
 
 
@@ -44,7 +47,8 @@ def _ms_to_seconds(ms: int):
 @click.command(context_settings={"help_option_names": ["-h", "--help"]})
 @click.option("-p", "--profile", default=None, help="AWS profile to use for credentials.")
 @click.option("-r", "--region", default="us-east-1", show_default=True, help="AWS region.")
-@click.option("-rb", "--request-bucket", required=True, help="Bucket containing Widget Requests (Bucket 2).")
+@click.option("-rb", "--request-bucket", default=None, help="Bucket containing Widget Requests (Bucket 2).")
+@click.option("-rq", "--request-queue", default=None, help="Name of the SQS queue containing Widget Requests.")
 @click.option("-s", "--storage", type=click.Choice(["s3", "dynamodb"]), default="s3", show_default=True,
               help="Where to store widgets.")
 @click.option("-wb", "--widget-bucket", default=None, help="Bucket to store widgets in (Bucket 3). Required with --storage s3.")
@@ -58,25 +62,34 @@ def _ms_to_seconds(ms: int):
 @click.option("-l", "--log-file", default="consumer.log", show_default=True, help="Log file path.")
 @click.option("--log-level", type=click.Choice(["DEBUG", "INFO", "WARNING", "ERROR"]), default="INFO",
               show_default=True)
-def main(profile, region, request_bucket, storage, widget_bucket, table,
+def main(profile, region, request_bucket, request_queue, storage, widget_bucket, table,
          poll_interval, max_runtime, max_idle, log_file, log_level):
-    """Consume Widget Requests from S3 and store widgets in S3 or DynamoDB.
+    """Consume Widget Requests from an S3 bucket or SQS queue and store widgets in S3 or DynamoDB.
+
+    Give exactly one of --request-bucket and --request-queue.
 
     \b
     Examples:
       python -m consumer -rb usu-cs5270-toki-requests -s s3 -wb usu-cs5270-toki-web
-      python -m consumer -rb usu-cs5270-toki-requests -s dynamodb -dwt widgets -mit 10000
+      python -m consumer -rq cs5270-requests -s dynamodb -dwt widgets -mit 10000
     """
+    if bool(request_bucket) == bool(request_queue):
+        raise click.UsageError("give exactly one of --request-bucket and --request-queue")
     if storage == "s3" and not widget_bucket:
         raise click.UsageError("--widget-bucket is required when --storage is s3")
 
     configure_logging(log_file, log_level)
-    logger.info("Starting consumer: request-bucket=%s storage=%s target=%s region=%s",
-                request_bucket, storage, widget_bucket if storage == "s3" else table, region)
+    logger.info("Starting consumer: source=%s storage=%s target=%s region=%s",
+                f"sqs:{request_queue}" if request_queue else f"s3:{request_bucket}", storage, widget_bucket if storage == "s3" else table, region)
 
     session = boto3.Session(profile_name=profile, region_name=region)
+    try:
+        source = build_source(session, request_bucket, request_queue)
+    except (ClientError, BotoCoreError) as e:
+        logger.error("Cannot open request source: %s", e)
+        raise click.ClickException(f"cannot open request source: {e}")
     consumer = Consumer(
-        source=build_source(session, request_bucket),
+        source=source,
         processor=RequestProcessor(build_store(session, storage, widget_bucket, table)),
         poll_interval=poll_interval / 1000,
     )

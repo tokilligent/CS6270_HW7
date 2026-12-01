@@ -75,9 +75,19 @@ class Consumer:
             self._processor.process(request)
             self.stats.processed += 1
         except InvalidRequestError as e:
+            # Retrying will never make it valid, so it is still completed (removed).
             self.stats.failed += 1
             logger.error("Skipping invalid request %s: %s", raw.source_id, e)
         except (ClientError, BotoCoreError) as e:
+            # Not completed: a queue source will redeliver it after its visibility timeout.
             self.stats.failed += 1
             logger.error("Failed to process request %s: %s", raw.source_id, e)
+            return True
+        self._complete(raw)
         return True
+
+    def _complete(self, raw) -> None:
+        try:
+            self._source.complete(raw)
+        except (ClientError, BotoCoreError) as e:
+            logger.error("Failed to remove request %s from its source: %s", raw.source_id, e)

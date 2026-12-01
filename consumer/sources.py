@@ -1,10 +1,11 @@
 """Request sources: where Widget Requests come from.
 
 The Consumer only depends on the RequestSource interface, so a different
-source (e.g. an SQS queue in a later assignment) can be swapped in at runtime.
+source (S3 bucket or SQS queue) can be chosen at runtime.
 """
 import logging
 from abc import ABC, abstractmethod
+from collections import deque
 from dataclasses import dataclass
 from typing import Optional
 
@@ -18,12 +19,17 @@ class RawRequest:
     """An unparsed request plus an identifier for where it came from."""
     source_id: str
     body: str
+    receipt_handle: Optional[str] = None  # set for SQS messages
 
 
 class RequestSource(ABC):
     @abstractmethod
     def next_request(self) -> Optional[RawRequest]:
-        """Remove and return the next request, or None if none is available."""
+        """Return the next request, or None if none is available."""
+
+    def complete(self, raw: RawRequest) -> None:
+        """Called once a request has been handled. Sources that remove a request
+        on retrieval (S3) need do nothing; queue sources delete the message here."""
 
 
 class S3RequestSource(RequestSource):
@@ -57,3 +63,44 @@ class S3RequestSource(RequestSource):
         resp = self._s3.list_objects_v2(Bucket=self._bucket, MaxKeys=1)
         contents = resp.get("Contents", [])
         return contents[0]["Key"] if contents else None
+
+
+class SqsRequestSource(RequestSource):
+    """Reads requests from an SQS queue.
+
+    Each receive asks for up to MAX_MESSAGES messages; the extras are cached and
+    returned by later calls, so the queue is only polled when the cache is empty.
+    A message is deleted (by receipt handle) only when complete() is called,
+    i.e. after the Consumer has processed it.
+    """
+
+    MAX_MESSAGES = 10
+
+    def __init__(self, sqs_client, queue_name: str, wait_time: int = 1):
+        self._sqs = sqs_client
+        self._queue_name = queue_name
+        self._wait_time = wait_time  # long polling, seconds (0-20)
+        self._queue_url = sqs_client.get_queue_url(QueueName=queue_name)["QueueUrl"]
+        self._cache = deque()
+
+    def next_request(self) -> Optional[RawRequest]:
+        if not self._cache:
+            self._fill_cache()
+        return self._cache.popleft() if self._cache else None
+
+    def complete(self, raw: RawRequest) -> None:
+        self._sqs.delete_message(QueueUrl=self._queue_url, ReceiptHandle=raw.receipt_handle)
+        logger.debug("Deleted message %s from queue %s", raw.source_id, self._queue_name)
+
+    def _fill_cache(self) -> None:
+        resp = self._sqs.receive_message(
+            QueueUrl=self._queue_url,
+            MaxNumberOfMessages=self.MAX_MESSAGES,
+            WaitTimeSeconds=self._wait_time,
+        )
+        messages = resp.get("Messages", [])
+        for m in messages:
+            self._cache.append(RawRequest(source_id=m["MessageId"], body=m["Body"],
+                                          receipt_handle=m["ReceiptHandle"]))
+        if messages:
+            logger.debug("Received %d message(s) from queue %s", len(messages), self._queue_name)

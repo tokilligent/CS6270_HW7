@@ -1,8 +1,9 @@
 """Unit tests for consumer.cli.
 
 Argument validation: required/optional options, allowed choices, numeric ranges.
-main() paths: usage error, normal run, run interrupted by Ctrl-C.
-Factories: one test per storage strategy.
+Source selection: exactly one of --request-bucket / --request-queue (neither, both, each one).
+main() paths: usage error, normal run, run interrupted by Ctrl-C, request source cannot be opened.
+Factories: one test per source and per storage strategy.
 """
 import logging
 
@@ -10,18 +11,32 @@ import pytest
 from click.testing import CliRunner
 
 from consumer import cli
-from consumer.sources import S3RequestSource
+from botocore.exceptions import ClientError
+
+from consumer.sources import S3RequestSource, SqsRequestSource
 from consumer.storage import DynamoWidgetStore, S3WidgetStore
 
 
+class FakeSqsClient:
+    def __init__(self, error=None):
+        self.error = error
+
+    def get_queue_url(self, QueueName):
+        if self.error:
+            raise self.error
+        return {"QueueUrl": f"https://sqs.example/{QueueName}"}
+
+
 class FakeSession:
+    sqs_error = None
+
     def __init__(self, **kwargs):
         self.kwargs = kwargs
         self.clients = []
 
     def client(self, name):
         self.clients.append(name)
-        return object()
+        return FakeSqsClient(self.sqs_error) if name == "sqs" else object()
 
 
 @pytest.fixture(autouse=True)
@@ -58,16 +73,17 @@ def test_help_lists_options():
     result = _invoke("--help")
 
     assert result.exit_code == 0
-    for opt in ("--request-bucket", "--storage", "--widget-bucket", "--table",
+    for opt in ("--request-bucket", "--request-queue", "--storage", "--widget-bucket", "--table",
                 "--poll-interval", "--max-runtime", "--max-idle", "--log-file"):
         assert opt in result.output
 
 
-def test_request_bucket_is_required(fake_aws):
-    result = _invoke("-s", "dynamodb")
+@pytest.mark.parametrize("source_args", [(), ("-rb", "req", "-rq", "queue")])
+def test_exactly_one_request_source_is_required(fake_aws, source_args):
+    result = _invoke(*source_args, "-s", "dynamodb")
 
     assert result.exit_code == 2
-    assert "--request-bucket" in result.output
+    assert "exactly one of --request-bucket and --request-queue" in result.output
     assert fake_aws["runs"] == []
 
 
@@ -102,14 +118,24 @@ def test_ms_to_seconds(ms, expected):
 
 # ---- factories ----
 
-def test_build_source():
+def test_build_source_s3():
     session = FakeSession()
 
-    source = cli.build_source(session, "req")
+    source = cli.build_source(session, request_bucket="req")
 
     assert isinstance(source, S3RequestSource)
     assert source._bucket == "req"
     assert session.clients == ["s3"]
+
+
+def test_build_source_sqs():
+    session = FakeSession()
+
+    source = cli.build_source(session, request_queue="cs5270-requests")
+
+    assert isinstance(source, SqsRequestSource)
+    assert source._queue_url == "https://sqs.example/cs5270-requests"
+    assert session.clients == ["sqs"]
 
 
 @pytest.mark.parametrize("storage, expected_type, expected_client, expected_target", [
@@ -157,6 +183,30 @@ def test_main_with_all_options(fake_aws, tmp_path):
     assert consumer._poll_interval == 0.25
     assert isinstance(consumer._processor._store, DynamoWidgetStore)
     assert consumer._processor._store._table == "tbl"
+
+
+def test_main_with_request_queue(fake_aws, tmp_path):
+    log_file = tmp_path / "c.log"
+
+    result = _invoke("-rq", "cs5270-requests", "-s", "dynamodb", "-l", str(log_file))
+
+    assert result.exit_code == 0, result.output
+    consumer, _ = fake_aws["runs"][0]
+    assert isinstance(consumer._source, SqsRequestSource)
+    assert "source=sqs:cs5270-requests" in log_file.read_text()
+
+
+def test_main_fails_cleanly_when_queue_does_not_exist(fake_aws, monkeypatch, tmp_path):
+    error = ClientError({"Error": {"Code": "AWS.SimpleQueueService.NonExistentQueue"}}, "GetQueueUrl")
+    monkeypatch.setattr(FakeSession, "sqs_error", error)
+    log_file = tmp_path / "c.log"
+
+    result = _invoke("-rq", "nope", "-s", "dynamodb", "-l", str(log_file))
+
+    assert result.exit_code == 1
+    assert "cannot open request source" in result.output
+    assert fake_aws["runs"] == []
+    assert "Cannot open request source" in log_file.read_text()
 
 
 def test_main_stops_cleanly_on_ctrl_c(fake_aws, monkeypatch, tmp_path):
