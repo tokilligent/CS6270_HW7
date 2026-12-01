@@ -8,3 +8,4 @@ logs/2026-10/
 __pycache__/
 .pytest_cache/
 .claude/
+docker.env
