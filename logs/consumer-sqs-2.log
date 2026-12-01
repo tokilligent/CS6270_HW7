@@ -1,0 +1,214 @@
+2026-12-01 16:29:05,764 INFO    consumer - Starting consumer: source=sqs:cs5270-requests storage=dynamodb target=widgets region=us-east-1
+2026-12-01 16:29:06,050 INFO    consumer.loop - Consumer started (max_runtime=None, max_idle=20.0)
+2026-12-01 16:29:09,322 INFO    consumer.processor - Processing create request fda9be76-6956-4807-a6cb-91fc1a898c47 for widget 647ec2e8-e226-4e4d-a660-bf99ae43e9de (owner Mary Matthews)
+2026-12-01 16:29:09,544 INFO    consumer.storage - Stored widget 647ec2e8-e226-4e4d-a660-bf99ae43e9de in DynamoDB table widgets
+2026-12-01 16:29:09,740 INFO    consumer.processor - Processing create request 7b4a77a0-74af-4161-a318-ea5a7e7c6cb5 for widget 71efe2b5-0fd3-4233-a857-e537b7f8a440 (owner John Jones)
+2026-12-01 16:29:09,798 INFO    consumer.storage - Stored widget 71efe2b5-0fd3-4233-a857-e537b7f8a440 in DynamoDB table widgets
+2026-12-01 16:29:10,000 INFO    consumer.processor - Processing create request e5bfb16e-0f2d-448f-8184-4be7a6a62c42 for widget 1ff3a7c4-a548-4108-83f8-c6b0f19a185e (owner Henry Hops)
+2026-12-01 16:29:10,063 INFO    consumer.storage - Stored widget 1ff3a7c4-a548-4108-83f8-c6b0f19a185e in DynamoDB table widgets
+2026-12-01 16:29:10,339 INFO    consumer.processor - Processing create request ab977ee0-72c7-47fa-8d5e-80ed36d7f6bd for widget 06efb6fd-e3cb-4e95-abc1-0568ab67ac77 (owner Henry Hops)
+2026-12-01 16:29:10,397 INFO    consumer.storage - Stored widget 06efb6fd-e3cb-4e95-abc1-0568ab67ac77 in DynamoDB table widgets
+2026-12-01 16:29:10,680 INFO    consumer.processor - Processing create request f376cd5a-059e-46e7-a6b6-7f9cd2545e67 for widget 584af8a4-487e-477d-9f83-8b48fe0f00fd (owner John Jones)
+2026-12-01 16:29:10,737 INFO    consumer.storage - Stored widget 584af8a4-487e-477d-9f83-8b48fe0f00fd in DynamoDB table widgets
+2026-12-01 16:29:11,029 INFO    consumer.processor - Processing create request 19cbb87c-1ea5-43d1-87fb-8cee8d4a1a91 for widget fc22e52e-9ed9-4035-adfc-7eced535964c (owner Henry Hops)
+2026-12-01 16:29:11,088 INFO    consumer.storage - Stored widget fc22e52e-9ed9-4035-adfc-7eced535964c in DynamoDB table widgets
+2026-12-01 16:29:11,362 INFO    consumer.processor - Processing create request 647de0ff-f1ea-4eb5-99eb-adfdf38a2cab for widget 49b1e20f-8e2d-4a06-9960-688c53f14b26 (owner Henry Hops)
+2026-12-01 16:29:11,423 INFO    consumer.storage - Stored widget 49b1e20f-8e2d-4a06-9960-688c53f14b26 in DynamoDB table widgets
+2026-12-01 16:29:11,716 INFO    consumer.processor - Processing create request e894b3ac-9a42-4090-9bf7-4b0ebe98b222 for widget e8e71f21-3aff-488e-95fe-a94c794bab0a (owner John Jones)
+2026-12-01 16:29:11,776 INFO    consumer.storage - Stored widget e8e71f21-3aff-488e-95fe-a94c794bab0a in DynamoDB table widgets
+2026-12-01 16:29:12,043 INFO    consumer.processor - Processing create request 615640aa-7d73-4ad3-9a12-8326ec890f73 for widget df37d919-5bc4-48b6-9885-9fb4a60b2fb2 (owner John Jones)
+2026-12-01 16:29:12,103 INFO    consumer.storage - Stored widget df37d919-5bc4-48b6-9885-9fb4a60b2fb2 in DynamoDB table widgets
+2026-12-01 16:29:12,376 INFO    consumer.processor - Processing create request 1ef1068f-5a7e-4d90-9a31-33cbf3c8c0dc for widget a47c4962-27f9-4ff3-a9d4-b77fcb7056db (owner Henry Hops)
+2026-12-01 16:29:12,432 INFO    consumer.storage - Stored widget a47c4962-27f9-4ff3-a9d4-b77fcb7056db in DynamoDB table widgets
+2026-12-01 16:29:12,736 INFO    consumer.processor - Processing create request 3ed67585-3426-45a6-870c-0e4f4bc1afa8 for widget b09ba53d-582e-4573-8993-5bc96151fc21 (owner John Jones)
+2026-12-01 16:29:12,795 INFO    consumer.storage - Stored widget b09ba53d-582e-4573-8993-5bc96151fc21 in DynamoDB table widgets
+2026-12-01 16:29:13,080 INFO    consumer.processor - Processing create request 2b8eccd5-321e-4d24-a45b-1f1d9e715201 for widget 361a0841-f990-4ac4-8fa7-f69ebb2057b7 (owner Sue Smith)
+2026-12-01 16:29:13,139 INFO    consumer.storage - Stored widget 361a0841-f990-4ac4-8fa7-f69ebb2057b7 in DynamoDB table widgets
+2026-12-01 16:29:13,415 INFO    consumer.processor - Processing create request 007d7608-2351-4cf8-961a-d784305b1ef5 for widget f1cbdf0f-1a03-48f7-b808-00e24ceb3ef6 (owner Henry Hops)
+2026-12-01 16:29:13,474 INFO    consumer.storage - Stored widget f1cbdf0f-1a03-48f7-b808-00e24ceb3ef6 in DynamoDB table widgets
+2026-12-01 16:29:13,741 INFO    consumer.processor - Processing create request feca0e9f-460a-45a6-b9cf-21266e938965 for widget ca97cca3-1755-4b3b-ac08-0c9421aee0e5 (owner Sue Smith)
+2026-12-01 16:29:13,797 INFO    consumer.storage - Stored widget ca97cca3-1755-4b3b-ac08-0c9421aee0e5 in DynamoDB table widgets
+2026-12-01 16:29:14,082 INFO    consumer.processor - Processing create request 0792ab2c-f7c8-4f90-95bc-0a40e780d50f for widget f2f027ad-c777-4491-a79a-9a91a21cc6d8 (owner Mary Matthews)
+2026-12-01 16:29:14,140 INFO    consumer.storage - Stored widget f2f027ad-c777-4491-a79a-9a91a21cc6d8 in DynamoDB table widgets
+2026-12-01 16:29:14,414 INFO    consumer.processor - Processing create request 2d19ffb3-e8ba-4c0f-ad54-964af31d2022 for widget 9e8bb8f5-176c-4fcf-bfa8-55ca907fab3a (owner John Jones)
+2026-12-01 16:29:14,479 INFO    consumer.storage - Stored widget 9e8bb8f5-176c-4fcf-bfa8-55ca907fab3a in DynamoDB table widgets
+2026-12-01 16:29:14,741 INFO    consumer.processor - Processing create request 4181dbef-d34a-4460-a2ec-654a2db76cb6 for widget 019328a3-e125-4acb-955d-2b0168c2cd43 (owner Sue Smith)
+2026-12-01 16:29:14,803 INFO    consumer.storage - Stored widget 019328a3-e125-4acb-955d-2b0168c2cd43 in DynamoDB table widgets
+2026-12-01 16:29:15,080 INFO    consumer.processor - Processing create request db67b5d3-1469-4e0c-8e52-4366a3c2c633 for widget 5ce3f716-6452-421f-89a9-1b7e4f1eab2b (owner John Jones)
+2026-12-01 16:29:15,139 INFO    consumer.storage - Stored widget 5ce3f716-6452-421f-89a9-1b7e4f1eab2b in DynamoDB table widgets
+2026-12-01 16:29:15,404 INFO    consumer.processor - Processing create request af9df620-c2b0-4b70-8b7a-d95fc0dbd4fb for widget 9f95b08d-a3b3-424f-80b8-4740d332d59b (owner Mary Matthews)
+2026-12-01 16:29:15,463 INFO    consumer.storage - Stored widget 9f95b08d-a3b3-424f-80b8-4740d332d59b in DynamoDB table widgets
+2026-12-01 16:29:15,740 INFO    consumer.processor - Processing create request 7be39a01-136a-45a5-ab3d-8bc276c41816 for widget ff861064-e689-4e51-b86e-da4a47defe95 (owner John Jones)
+2026-12-01 16:29:15,797 INFO    consumer.storage - Stored widget ff861064-e689-4e51-b86e-da4a47defe95 in DynamoDB table widgets
+2026-12-01 16:29:16,074 INFO    consumer.processor - Processing create request 271c7cfb-eb16-4c95-b1ee-4ef4013413b0 for widget a49cd920-d850-4d05-a469-8db94ad6f3a6 (owner Mary Matthews)
+2026-12-01 16:29:16,134 INFO    consumer.storage - Stored widget a49cd920-d850-4d05-a469-8db94ad6f3a6 in DynamoDB table widgets
+2026-12-01 16:29:16,411 INFO    consumer.processor - Processing update request bb792010-f521-4cb5-a708-b5415f78e3a6 for widget 43789798-f4d3-4a0b-9efb-e8ee14523351 (owner Sue Smith)
+2026-12-01 16:29:16,534 INFO    consumer.storage - Stored widget 43789798-f4d3-4a0b-9efb-e8ee14523351 in DynamoDB table widgets
+2026-12-01 16:29:16,777 INFO    consumer.processor - Processing create request 459fa6ce-8a62-4b3b-b6c2-efc8b72aee59 for widget 918dcbad-fc59-4919-ab6b-a9952cc55cef (owner Henry Hops)
+2026-12-01 16:29:16,834 INFO    consumer.storage - Stored widget 918dcbad-fc59-4919-ab6b-a9952cc55cef in DynamoDB table widgets
+2026-12-01 16:29:17,108 INFO    consumer.processor - Processing update request 294bfce6-9091-4cce-870b-92d4f8eb0f56 for widget 56153470-152a-4915-be45-3e5275ceed4e (owner Sue Smith)
+2026-12-01 16:29:17,220 INFO    consumer.storage - Stored widget 56153470-152a-4915-be45-3e5275ceed4e in DynamoDB table widgets
+2026-12-01 16:29:17,439 INFO    consumer.processor - Processing create request bb6397b3-fd9c-42f0-9331-1ce55566dcff for widget ba5a01ef-e8d6-4aaf-92a7-e54f809d2de6 (owner Sue Smith)
+2026-12-01 16:29:17,497 INFO    consumer.storage - Stored widget ba5a01ef-e8d6-4aaf-92a7-e54f809d2de6 in DynamoDB table widgets
+2026-12-01 16:29:17,762 INFO    consumer.processor - Processing update request bd5d9c5b-ee86-471e-a87e-0ecdf74490a6 for widget 019328a3-e125-4acb-955d-2b0168c2cd43 (owner Sue Smith)
+2026-12-01 16:29:17,877 INFO    consumer.storage - Stored widget 019328a3-e125-4acb-955d-2b0168c2cd43 in DynamoDB table widgets
+2026-12-01 16:29:18,096 INFO    consumer.processor - Processing create request 65d696b9-8ef3-46da-b2d7-63ed4692b6c1 for widget eeae6a3b-f810-41a3-a58c-973c8d5bd274 (owner Mary Matthews)
+2026-12-01 16:29:18,152 INFO    consumer.storage - Stored widget eeae6a3b-f810-41a3-a58c-973c8d5bd274 in DynamoDB table widgets
+2026-12-01 16:29:18,430 INFO    consumer.processor - Processing update request f2376c8d-058b-48ea-b885-a918f9c4f06f for widget c756b68e-ba1d-4578-b660-10f8f6df5796 (owner Mary Matthews)
+2026-12-01 16:29:18,550 INFO    consumer.storage - Stored widget c756b68e-ba1d-4578-b660-10f8f6df5796 in DynamoDB table widgets
+2026-12-01 16:29:18,748 INFO    consumer.processor - Processing update request 9039f7b9-323a-4eab-8ccf-0664480f3527 for widget d3ff9433-71c0-4694-b396-5d585d509c5d (owner John Jones)
+2026-12-01 16:29:18,864 INFO    consumer.storage - Stored widget d3ff9433-71c0-4694-b396-5d585d509c5d in DynamoDB table widgets
+2026-12-01 16:29:19,099 INFO    consumer.processor - Processing delete request 653f45a7-49fd-40eb-a3e5-a50e263e847c for widget 918dcbad-fc59-4919-ab6b-a9952cc55cef (owner Henry Hops)
+2026-12-01 16:29:19,160 INFO    consumer.storage - Deleted widget 918dcbad-fc59-4919-ab6b-a9952cc55cef from DynamoDB table widgets
+2026-12-01 16:29:19,555 INFO    consumer.processor - Processing create request 8ac582af-90cd-4c48-95ad-a202f3925c1a for widget 5596bdf2-82c4-48cf-b2ba-5c3d02b12b9c (owner Mary Matthews)
+2026-12-01 16:29:19,615 INFO    consumer.storage - Stored widget 5596bdf2-82c4-48cf-b2ba-5c3d02b12b9c in DynamoDB table widgets
+2026-12-01 16:29:19,811 INFO    consumer.processor - Processing create request 2d687e38-b451-48cf-9360-13868cd8ff27 for widget c98105b7-d051-4ac7-968b-a06336c119db (owner Sue Smith)
+2026-12-01 16:29:19,871 INFO    consumer.storage - Stored widget c98105b7-d051-4ac7-968b-a06336c119db in DynamoDB table widgets
+2026-12-01 16:29:20,086 INFO    consumer.processor - Processing create request 8fdeb726-1cc0-4e9d-ae00-02c96e91c57f for widget 872e7bd4-1058-4cdb-a582-d7ab41720650 (owner Mary Matthews)
+2026-12-01 16:29:20,142 INFO    consumer.storage - Stored widget 872e7bd4-1058-4cdb-a582-d7ab41720650 in DynamoDB table widgets
+2026-12-01 16:29:20,413 INFO    consumer.processor - Processing create request 2381d029-d313-4cee-845d-069c39c280b9 for widget a72860bc-91d9-4402-a8e4-c6d6d69be6e6 (owner Mary Matthews)
+2026-12-01 16:29:20,473 INFO    consumer.storage - Stored widget a72860bc-91d9-4402-a8e4-c6d6d69be6e6 in DynamoDB table widgets
+2026-12-01 16:29:20,737 INFO    consumer.processor - Processing update request 66c71d78-702a-408d-984d-b37f71690689 for widget 2409dbfd-ab71-4ab4-8b6b-7109ee78253f (owner Sue Smith)
+2026-12-01 16:29:20,852 INFO    consumer.storage - Stored widget 2409dbfd-ab71-4ab4-8b6b-7109ee78253f in DynamoDB table widgets
+2026-12-01 16:29:21,053 INFO    consumer.processor - Processing delete request 978bdf15-bbba-453f-83b2-af11560f797a for widget eeae6a3b-f810-41a3-a58c-973c8d5bd274 (owner Mary Matthews)
+2026-12-01 16:29:21,112 INFO    consumer.storage - Deleted widget eeae6a3b-f810-41a3-a58c-973c8d5bd274 from DynamoDB table widgets
+2026-12-01 16:29:21,392 INFO    consumer.processor - Processing create request 33578f6b-f932-4ee6-ad3d-7ca321621412 for widget f3c2e239-6ebb-4201-b621-c2a741873aec (owner Sue Smith)
+2026-12-01 16:29:21,451 INFO    consumer.storage - Stored widget f3c2e239-6ebb-4201-b621-c2a741873aec in DynamoDB table widgets
+2026-12-01 16:29:21,717 INFO    consumer.processor - Processing create request 15729079-5728-4a17-97ea-c60cb07d719a for widget 9aec490a-507a-4983-ab5c-5a683714bebc (owner Henry Hops)
+2026-12-01 16:29:21,777 INFO    consumer.storage - Stored widget 9aec490a-507a-4983-ab5c-5a683714bebc in DynamoDB table widgets
+2026-12-01 16:29:22,033 INFO    consumer.processor - Processing update request 4f1fee91-0b06-4a79-9c75-42cf3d53c098 for widget c98105b7-d051-4ac7-968b-a06336c119db (owner Sue Smith)
+2026-12-01 16:29:22,145 INFO    consumer.storage - Stored widget c98105b7-d051-4ac7-968b-a06336c119db in DynamoDB table widgets
+2026-12-01 16:29:22,450 INFO    consumer.processor - Processing update request a63a1957-2da5-47e2-a1bf-8f441c4bc135 for widget dde0aa87-7ecd-4078-a58f-ddd0d3a0a8b7 (owner Henry Hops)
+2026-12-01 16:29:22,567 INFO    consumer.storage - Stored widget dde0aa87-7ecd-4078-a58f-ddd0d3a0a8b7 in DynamoDB table widgets
+2026-12-01 16:29:22,935 INFO    consumer.processor - Processing create request 689c9cc9-e5f4-42f9-8199-35876845fc2a for widget 73f78a9e-b5d7-4baf-ab7c-72f65075ddc4 (owner Mary Matthews)
+2026-12-01 16:29:22,994 INFO    consumer.storage - Stored widget 73f78a9e-b5d7-4baf-ab7c-72f65075ddc4 in DynamoDB table widgets
+2026-12-01 16:29:23,267 INFO    consumer.processor - Processing delete request 20f15eee-b56d-40ae-aa48-83a9ff04028c for widget 090b937e-5d72-4344-89c1-0deec1eaa97d (owner Mary Matthews)
+2026-12-01 16:29:23,326 INFO    consumer.storage - Deleted widget 090b937e-5d72-4344-89c1-0deec1eaa97d from DynamoDB table widgets
+2026-12-01 16:29:23,606 INFO    consumer.processor - Processing update request 0edc6e82-2fc2-424a-8fea-4ec399ffd805 for widget 39669a4e-5bbe-4457-ae77-c9710853f249 (owner Henry Hops)
+2026-12-01 16:29:23,725 INFO    consumer.storage - Stored widget 39669a4e-5bbe-4457-ae77-c9710853f249 in DynamoDB table widgets
+2026-12-01 16:29:23,941 INFO    consumer.processor - Processing create request f9d447fc-fd60-4309-8a89-b8d939eee30b for widget dff578be-4014-4973-8ec1-e411dc654495 (owner Sue Smith)
+2026-12-01 16:29:24,000 INFO    consumer.storage - Stored widget dff578be-4014-4973-8ec1-e411dc654495 in DynamoDB table widgets
+2026-12-01 16:29:24,274 INFO    consumer.processor - Processing create request e8b9f7a1-43af-4c5f-9d4b-55de2a3694d7 for widget 00ccf070-4f21-4896-83b2-79e8dad9235e (owner Henry Hops)
+2026-12-01 16:29:24,333 INFO    consumer.storage - Stored widget 00ccf070-4f21-4896-83b2-79e8dad9235e in DynamoDB table widgets
+2026-12-01 16:29:24,666 INFO    consumer.processor - Processing create request b0d5d67d-38c6-47da-a5b7-5a5d5b147996 for widget cb860acd-f90f-44f1-b809-a1bf1d960e00 (owner Sue Smith)
+2026-12-01 16:29:24,724 INFO    consumer.storage - Stored widget cb860acd-f90f-44f1-b809-a1bf1d960e00 in DynamoDB table widgets
+2026-12-01 16:29:25,004 INFO    consumer.processor - Processing update request e7b2885d-c377-4824-b990-288865ab758a for widget fa449d12-12d3-4e64-800a-fca8d2e074d2 (owner John Jones)
+2026-12-01 16:29:25,122 INFO    consumer.storage - Stored widget fa449d12-12d3-4e64-800a-fca8d2e074d2 in DynamoDB table widgets
+2026-12-01 16:29:25,366 INFO    consumer.processor - Processing update request 5fefad7c-0796-4687-bc58-303253db4396 for widget d973e38e-8a3f-4842-824a-0f607da3db3c (owner Henry Hops)
+2026-12-01 16:29:25,484 INFO    consumer.storage - Stored widget d973e38e-8a3f-4842-824a-0f607da3db3c in DynamoDB table widgets
+2026-12-01 16:29:25,717 INFO    consumer.processor - Processing create request 591e0607-b036-4314-b124-4986d955a55b for widget 89e3443d-ff68-42df-ac5f-9c0b44d563ee (owner Henry Hops)
+2026-12-01 16:29:25,776 INFO    consumer.storage - Stored widget 89e3443d-ff68-42df-ac5f-9c0b44d563ee in DynamoDB table widgets
+2026-12-01 16:29:26,066 INFO    consumer.processor - Processing update request 4f452e0c-20b2-4d31-a962-ca8ce7dad48e for widget ff861064-e689-4e51-b86e-da4a47defe95 (owner John Jones)
+2026-12-01 16:29:26,183 INFO    consumer.storage - Stored widget ff861064-e689-4e51-b86e-da4a47defe95 in DynamoDB table widgets
+2026-12-01 16:29:47,067 INFO    consumer.loop - No requests for 20.0s; stopping
+2026-12-01 16:29:47,068 INFO    consumer.loop - Consumer stopped: 50 processed, 0 failed
+2026-12-01 16:33:11,683 INFO    consumer - Starting consumer: source=sqs:cs5270-requests storage=dynamodb target=widgets region=us-east-1
+2026-12-01 16:33:11,997 INFO    consumer.loop - Consumer started (max_runtime=None, max_idle=20.0)
+2026-12-01 16:33:32,878 INFO    consumer.loop - No requests for 20.0s; stopping
+2026-12-01 16:33:32,879 INFO    consumer.loop - Consumer stopped: 0 processed, 0 failed
+2026-12-01 16:36:19,344 INFO    consumer - Starting consumer: source=sqs:cs5270-requests storage=dynamodb target=widgets region=us-east-1
+2026-12-01 16:36:19,625 INFO    consumer.loop - Consumer started (max_runtime=None, max_idle=20.0)
+2026-12-01 16:36:26,761 INFO    consumer.processor - Processing create request e905a11b-6f0d-416e-b3f7-88c3d652a5da for widget 5d6723af-7d89-451e-814a-deff6e5dcf84 (owner Henry Hops)
+2026-12-01 16:36:26,986 INFO    consumer.storage - Stored widget 5d6723af-7d89-451e-814a-deff6e5dcf84 in DynamoDB table widgets
+2026-12-01 16:36:27,193 INFO    consumer.processor - Processing create request 4e1647fa-cd3d-42a0-8bbb-72645837c6e6 for widget 7d311898-27f0-4240-a388-8aaf8793881b (owner Mary Matthews)
+2026-12-01 16:36:27,257 INFO    consumer.storage - Stored widget 7d311898-27f0-4240-a388-8aaf8793881b in DynamoDB table widgets
+2026-12-01 16:36:27,429 INFO    consumer.processor - Processing create request b510fd2e-4849-4beb-b9da-c9e105d357a1 for widget 17be8365-8ada-4f96-bee5-33c8931402d5 (owner Henry Hops)
+2026-12-01 16:36:27,488 INFO    consumer.storage - Stored widget 17be8365-8ada-4f96-bee5-33c8931402d5 in DynamoDB table widgets
+2026-12-01 16:36:27,674 INFO    consumer.processor - Processing create request 3afec51a-df3f-4da1-8625-a535bf3297c6 for widget 6dc2f689-61a2-4ee7-860f-58d08359c565 (owner Sue Smith)
+2026-12-01 16:36:27,733 INFO    consumer.storage - Stored widget 6dc2f689-61a2-4ee7-860f-58d08359c565 in DynamoDB table widgets
+2026-12-01 16:36:27,994 INFO    consumer.processor - Processing create request ff7aeb46-f089-4cf5-a413-813cf6329581 for widget b94980f4-e03a-41a5-8893-e5c7168305cb (owner John Jones)
+2026-12-01 16:36:28,054 INFO    consumer.storage - Stored widget b94980f4-e03a-41a5-8893-e5c7168305cb in DynamoDB table widgets
+2026-12-01 16:36:28,319 INFO    consumer.processor - Processing create request 5c22db42-931e-44d4-bb95-49709fbef585 for widget bda42422-f9bf-4bdb-a656-2dc42d62139b (owner John Jones)
+2026-12-01 16:36:28,379 INFO    consumer.storage - Stored widget bda42422-f9bf-4bdb-a656-2dc42d62139b in DynamoDB table widgets
+2026-12-01 16:36:28,654 INFO    consumer.processor - Processing create request c3f0a33c-eb3b-4e9b-85da-8541c5722f70 for widget be899cb3-a631-4abf-aaf6-0927860532cf (owner Henry Hops)
+2026-12-01 16:36:28,714 INFO    consumer.storage - Stored widget be899cb3-a631-4abf-aaf6-0927860532cf in DynamoDB table widgets
+2026-12-01 16:36:29,014 INFO    consumer.processor - Processing create request b3bd4d87-82a4-4703-8cd0-c76458836b1f for widget d2829afd-d15e-48a1-a16c-e24bdc57bb67 (owner Henry Hops)
+2026-12-01 16:36:29,077 INFO    consumer.storage - Stored widget d2829afd-d15e-48a1-a16c-e24bdc57bb67 in DynamoDB table widgets
+2026-12-01 16:36:29,343 INFO    consumer.processor - Processing create request c4982914-e75e-4c7b-8ba8-46e1c2899531 for widget 83a65e88-bbe6-43bd-90aa-785fcdb60f9c (owner Mary Matthews)
+2026-12-01 16:36:29,405 INFO    consumer.storage - Stored widget 83a65e88-bbe6-43bd-90aa-785fcdb60f9c in DynamoDB table widgets
+2026-12-01 16:36:29,660 INFO    consumer.processor - Processing create request 56184c1d-89be-4517-8615-bd364bb91a3c for widget f6deb07e-baab-40ce-ab34-9e4dfde6cf75 (owner Sue Smith)
+2026-12-01 16:36:29,721 INFO    consumer.storage - Stored widget f6deb07e-baab-40ce-ab34-9e4dfde6cf75 in DynamoDB table widgets
+2026-12-01 16:36:29,986 INFO    consumer.processor - Processing create request bfa4f489-ec63-4c9d-ac27-bbc0bc065e99 for widget fc692672-78ad-435d-9d62-542ed1028879 (owner John Jones)
+2026-12-01 16:36:30,045 INFO    consumer.storage - Stored widget fc692672-78ad-435d-9d62-542ed1028879 in DynamoDB table widgets
+2026-12-01 16:36:30,328 INFO    consumer.processor - Processing create request 616365d9-248f-4351-ade6-86ebd7b70de0 for widget 6ebdb94f-7563-4bd1-992f-dcfe3d5e5763 (owner Henry Hops)
+2026-12-01 16:36:30,390 INFO    consumer.storage - Stored widget 6ebdb94f-7563-4bd1-992f-dcfe3d5e5763 in DynamoDB table widgets
+2026-12-01 16:36:30,696 INFO    consumer.processor - Processing create request 8be4175f-595d-4107-b2fc-e554f53100ea for widget 2dfeae60-26ec-47e1-a616-40d78a776c19 (owner Henry Hops)
+2026-12-01 16:36:30,757 INFO    consumer.storage - Stored widget 2dfeae60-26ec-47e1-a616-40d78a776c19 in DynamoDB table widgets
+2026-12-01 16:36:31,027 INFO    consumer.processor - Processing create request 430c79ed-4a7d-41fb-a0b3-e2f15a5d0a05 for widget d484d861-10dc-4b73-9165-4da800fbcdd5 (owner John Jones)
+2026-12-01 16:36:31,089 INFO    consumer.storage - Stored widget d484d861-10dc-4b73-9165-4da800fbcdd5 in DynamoDB table widgets
+2026-12-01 16:36:31,350 INFO    consumer.processor - Processing create request cc60ec00-2d11-4f10-96df-0559f6fb48c7 for widget 92962880-8f45-4446-b296-a99e21d9917d (owner Mary Matthews)
+2026-12-01 16:36:31,408 INFO    consumer.storage - Stored widget 92962880-8f45-4446-b296-a99e21d9917d in DynamoDB table widgets
+2026-12-01 16:36:31,682 INFO    consumer.processor - Processing create request 0f0d0122-c319-4143-ac29-44184c7a6eef for widget c17eb273-a425-42c5-a88d-188201e01012 (owner Sue Smith)
+2026-12-01 16:36:31,742 INFO    consumer.storage - Stored widget c17eb273-a425-42c5-a88d-188201e01012 in DynamoDB table widgets
+2026-12-01 16:36:32,033 INFO    consumer.processor - Processing create request 762b77ff-089e-49a5-bd7e-e554b2707346 for widget 205877b9-6a6b-46e1-9a23-e7c509be35c3 (owner Sue Smith)
+2026-12-01 16:36:32,096 INFO    consumer.storage - Stored widget 205877b9-6a6b-46e1-9a23-e7c509be35c3 in DynamoDB table widgets
+2026-12-01 16:36:32,358 INFO    consumer.processor - Processing create request 25411bb9-b4b2-4d8d-83ad-25c35f4aede2 for widget aba80fb5-520b-424b-a872-567cf7b918af (owner Sue Smith)
+2026-12-01 16:36:32,421 INFO    consumer.storage - Stored widget aba80fb5-520b-424b-a872-567cf7b918af in DynamoDB table widgets
+2026-12-01 16:36:32,686 INFO    consumer.processor - Processing create request 0efc8a23-a0cd-4f87-870c-463d194211d0 for widget 96485da5-039b-4185-bf37-3aa96eacd3a2 (owner Mary Matthews)
+2026-12-01 16:36:32,748 INFO    consumer.storage - Stored widget 96485da5-039b-4185-bf37-3aa96eacd3a2 in DynamoDB table widgets
+2026-12-01 16:36:33,034 INFO    consumer.processor - Processing create request 85736e13-8ef6-4a03-9d5b-9d7b32da7362 for widget d48f414b-450b-4756-b016-4fb8ec0e54f1 (owner John Jones)
+2026-12-01 16:36:33,095 INFO    consumer.storage - Stored widget d48f414b-450b-4756-b016-4fb8ec0e54f1 in DynamoDB table widgets
+2026-12-01 16:36:33,353 INFO    consumer.processor - Processing create request f9684987-29e6-47e2-a2df-c7e3889974bc for widget d39206b0-3975-48ed-9d42-bc36416afe72 (owner Sue Smith)
+2026-12-01 16:36:33,414 INFO    consumer.storage - Stored widget d39206b0-3975-48ed-9d42-bc36416afe72 in DynamoDB table widgets
+2026-12-01 16:36:33,689 INFO    consumer.processor - Processing create request 5a47fe2e-389d-46bf-87f7-fbbb042b8ba5 for widget c8c5db5e-5c1a-4152-b90e-ba175294545d (owner John Jones)
+2026-12-01 16:36:33,751 INFO    consumer.storage - Stored widget c8c5db5e-5c1a-4152-b90e-ba175294545d in DynamoDB table widgets
+2026-12-01 16:36:34,019 INFO    consumer.processor - Processing create request c7b1d48f-75ca-4bef-b1ac-60fca78de4d2 for widget 8707d2fa-c9aa-4755-8c02-6e358db4df96 (owner Henry Hops)
+2026-12-01 16:36:34,082 INFO    consumer.storage - Stored widget 8707d2fa-c9aa-4755-8c02-6e358db4df96 in DynamoDB table widgets
+2026-12-01 16:36:34,340 INFO    consumer.processor - Processing update request f55b2ebe-d268-4c5e-93c5-fa4ccd8ed89d for widget d39206b0-3975-48ed-9d42-bc36416afe72 (owner Sue Smith)
+2026-12-01 16:36:34,465 INFO    consumer.storage - Stored widget d39206b0-3975-48ed-9d42-bc36416afe72 in DynamoDB table widgets
+2026-12-01 16:36:34,663 INFO    consumer.processor - Processing create request f38de2d6-d0d2-4653-83a6-94ac6a8fa712 for widget 57a68adf-f04b-451c-9ba5-d7dfdf063323 (owner Henry Hops)
+2026-12-01 16:36:34,725 INFO    consumer.storage - Stored widget 57a68adf-f04b-451c-9ba5-d7dfdf063323 in DynamoDB table widgets
+2026-12-01 16:36:34,996 INFO    consumer.processor - Processing create request 92c97c53-9794-4d41-92e9-8325a3326909 for widget 904fa9ef-1659-473d-bcf2-0bf8598a5079 (owner John Jones)
+2026-12-01 16:36:35,057 INFO    consumer.storage - Stored widget 904fa9ef-1659-473d-bcf2-0bf8598a5079 in DynamoDB table widgets
+2026-12-01 16:36:35,324 INFO    consumer.processor - Processing create request 16502ea0-739c-48d3-9663-1a75cf374706 for widget ff08aa86-b5e5-4cd4-943a-9bd7e064c275 (owner Mary Matthews)
+2026-12-01 16:36:35,385 INFO    consumer.storage - Stored widget ff08aa86-b5e5-4cd4-943a-9bd7e064c275 in DynamoDB table widgets
+2026-12-01 16:36:35,650 INFO    consumer.processor - Processing create request 5dd6498f-e612-4c19-99a9-987b6b737c27 for widget 715a5971-0bc0-4a12-81c9-1d2fd709c4e9 (owner John Jones)
+2026-12-01 16:36:35,710 INFO    consumer.storage - Stored widget 715a5971-0bc0-4a12-81c9-1d2fd709c4e9 in DynamoDB table widgets
+2026-12-01 16:36:35,969 INFO    consumer.processor - Processing create request be7f9087-ec1c-43ed-9dc3-623ed2e0d6a3 for widget 8f370d53-3960-42a9-ba66-5528ce520fde (owner John Jones)
+2026-12-01 16:36:36,031 INFO    consumer.storage - Stored widget 8f370d53-3960-42a9-ba66-5528ce520fde in DynamoDB table widgets
+2026-12-01 16:36:36,312 INFO    consumer.processor - Processing create request 09862611-67a7-4686-bf52-e0e903c23aea for widget c8bf0887-4b0e-422d-9add-19d66e03d247 (owner Henry Hops)
+2026-12-01 16:36:36,375 INFO    consumer.storage - Stored widget c8bf0887-4b0e-422d-9add-19d66e03d247 in DynamoDB table widgets
+2026-12-01 16:36:36,637 INFO    consumer.processor - Processing update request 30fd1001-b780-49d3-be56-d705b80b6daa for widget 7c3373a9-85ba-4bcc-b9b2-c0db0c319fa8 (owner Sue Smith)
+2026-12-01 16:36:36,760 INFO    consumer.storage - Stored widget 7c3373a9-85ba-4bcc-b9b2-c0db0c319fa8 in DynamoDB table widgets
+2026-12-01 16:36:36,957 INFO    consumer.processor - Processing create request 4e9a9cce-3069-410f-8c09-bde3b556720e for widget 640363a6-8a4a-433e-8b68-2b1a65cae6d3 (owner Mary Matthews)
+2026-12-01 16:36:37,016 INFO    consumer.storage - Stored widget 640363a6-8a4a-433e-8b68-2b1a65cae6d3 in DynamoDB table widgets
+2026-12-01 16:36:37,296 INFO    consumer.processor - Processing create request 17882f2a-a790-4fcf-92e5-1e86146d26ff for widget cf510700-b1dd-4d5f-89d8-83148a93dbfd (owner Henry Hops)
+2026-12-01 16:36:37,357 INFO    consumer.storage - Stored widget cf510700-b1dd-4d5f-89d8-83148a93dbfd in DynamoDB table widgets
+2026-12-01 16:36:37,619 INFO    consumer.processor - Processing create request 9e32f0b5-b5f6-4f04-93b7-4a43f0a41990 for widget e544ce4e-d50b-408d-a50d-93440852480b (owner Mary Matthews)
+2026-12-01 16:36:37,680 INFO    consumer.storage - Stored widget e544ce4e-d50b-408d-a50d-93440852480b in DynamoDB table widgets
+2026-12-01 16:36:37,941 INFO    consumer.processor - Processing create request 4dcc1480-f8d9-4d8f-bed6-2a2e55adca9e for widget f41f8cb0-dba9-4f30-bb8a-7b87395cb2e1 (owner Sue Smith)
+2026-12-01 16:36:38,002 INFO    consumer.storage - Stored widget f41f8cb0-dba9-4f30-bb8a-7b87395cb2e1 in DynamoDB table widgets
+2026-12-01 16:36:38,255 INFO    consumer.processor - Processing create request 3fa53ab9-3249-4b51-b1d1-dc76ec449553 for widget 06808406-3d76-4011-9e08-9f1fc6cffac0 (owner John Jones)
+2026-12-01 16:36:38,317 INFO    consumer.storage - Stored widget 06808406-3d76-4011-9e08-9f1fc6cffac0 in DynamoDB table widgets
+2026-12-01 16:36:38,654 INFO    consumer.processor - Processing update request bbe714d1-de99-44ab-bc0f-c670f99127db for widget 180f8b14-13e7-4fb9-9d3d-0deb847e3f09 (owner Henry Hops)
+2026-12-01 16:36:38,774 INFO    consumer.storage - Stored widget 180f8b14-13e7-4fb9-9d3d-0deb847e3f09 in DynamoDB table widgets
+2026-12-01 16:36:39,085 INFO    consumer.processor - Processing delete request 4b352c4d-6faa-4f93-b2ae-cb5e5abcd789 for widget 8707d2fa-c9aa-4755-8c02-6e358db4df96 (owner Henry Hops)
+2026-12-01 16:36:39,145 INFO    consumer.storage - Deleted widget 8707d2fa-c9aa-4755-8c02-6e358db4df96 from DynamoDB table widgets
+2026-12-01 16:36:39,306 INFO    consumer.processor - Processing delete request cf6306a6-15e1-4137-b25a-b72be0bb4808 for widget 02f62bb9-4125-483f-9d72-fc8010e7960a (owner Mary Matthews)
+2026-12-01 16:36:39,369 INFO    consumer.storage - Deleted widget 02f62bb9-4125-483f-9d72-fc8010e7960a from DynamoDB table widgets
+2026-12-01 16:36:39,625 INFO    consumer.processor - Processing create request ddff4548-971b-4293-aaa0-e4f8953eb9db for widget c04f3f4c-dcc4-4eb3-aeaa-53f6255d2dc4 (owner Mary Matthews)
+2026-12-01 16:36:39,686 INFO    consumer.storage - Stored widget c04f3f4c-dcc4-4eb3-aeaa-53f6255d2dc4 in DynamoDB table widgets
+2026-12-01 16:36:39,952 INFO    consumer.processor - Processing create request fbabf063-6d24-4aeb-b7f6-1c1615a428ca for widget 4a7665a2-034f-4dd3-a662-0fc3e45895fb (owner John Jones)
+2026-12-01 16:36:40,014 INFO    consumer.storage - Stored widget 4a7665a2-034f-4dd3-a662-0fc3e45895fb in DynamoDB table widgets
+2026-12-01 16:36:40,333 INFO    consumer.processor - Processing create request 0ec9dbe2-9892-4b9a-8d44-3e2e9b30a7ae for widget dfdba971-c538-4c0e-9148-468d4990f300 (owner John Jones)
+2026-12-01 16:36:40,396 INFO    consumer.storage - Stored widget dfdba971-c538-4c0e-9148-468d4990f300 in DynamoDB table widgets
+2026-12-01 16:36:40,653 INFO    consumer.processor - Processing create request 9759ef53-54cb-4925-99c8-e7a39c6626be for widget 888b159d-561d-43f5-a24c-1a618d431c74 (owner Henry Hops)
+2026-12-01 16:36:40,714 INFO    consumer.storage - Stored widget 888b159d-561d-43f5-a24c-1a618d431c74 in DynamoDB table widgets
+2026-12-01 16:36:40,970 INFO    consumer.processor - Processing create request 5776f758-106d-4c0b-b6bf-c26c35ece623 for widget 575237bf-71af-4953-a167-5efbfeaf2a5f (owner Mary Matthews)
+2026-12-01 16:36:41,031 INFO    consumer.storage - Stored widget 575237bf-71af-4953-a167-5efbfeaf2a5f in DynamoDB table widgets
+2026-12-01 16:36:41,315 INFO    consumer.processor - Processing create request a6e6d9c3-71d4-4d1e-925e-4dc2a5e6e271 for widget 4d7507c3-a9bd-4628-95b4-c651661e1587 (owner Sue Smith)
+2026-12-01 16:36:41,377 INFO    consumer.storage - Stored widget 4d7507c3-a9bd-4628-95b4-c651661e1587 in DynamoDB table widgets
+2026-12-01 16:36:41,643 INFO    consumer.processor - Processing create request f79bae0e-b4ce-4418-8b04-0570411e8a56 for widget 5d6726f8-a40b-4d86-939e-955cfd9457f3 (owner Henry Hops)
+2026-12-01 16:36:41,705 INFO    consumer.storage - Stored widget 5d6726f8-a40b-4d86-939e-955cfd9457f3 in DynamoDB table widgets
+2026-12-01 16:36:41,960 INFO    consumer.processor - Processing create request de099d4b-6c09-4c44-8696-8e526ce4b4f5 for widget 2a2dcee8-b5d8-4831-8293-44751b6385a6 (owner John Jones)
+2026-12-01 16:36:42,022 INFO    consumer.storage - Stored widget 2a2dcee8-b5d8-4831-8293-44751b6385a6 in DynamoDB table widgets
+2026-12-01 16:36:42,286 INFO    consumer.processor - Processing update request 9b630670-6f4e-4099-8576-6da13d495ffa for widget 96485da5-039b-4185-bf37-3aa96eacd3a2 (owner Mary Matthews)
+2026-12-01 16:36:42,408 INFO    consumer.storage - Stored widget 96485da5-039b-4185-bf37-3aa96eacd3a2 in DynamoDB table widgets
+2026-12-01 16:36:42,626 INFO    consumer.processor - Processing create request 0d0a661c-51db-4d73-a3d4-4388381de376 for widget 23a6e34d-f250-44cc-9947-d62a6855c931 (owner Henry Hops)
+2026-12-01 16:36:42,688 INFO    consumer.storage - Stored widget 23a6e34d-f250-44cc-9947-d62a6855c931 in DynamoDB table widgets
+2026-12-01 16:36:42,943 INFO    consumer.processor - Processing create request f4199957-0663-4dbb-b233-16968107d9f8 for widget 60b6669f-30a4-480e-becb-7951e5dd5acb (owner John Jones)
+2026-12-01 16:36:43,002 INFO    consumer.storage - Stored widget 60b6669f-30a4-480e-becb-7951e5dd5acb in DynamoDB table widgets
+2026-12-01 16:36:43,260 INFO    consumer.processor - Processing update request d7b6222f-3e0c-4f70-a669-a08cf34f8bcb for widget e4a85c63-eec5-429f-9e5c-4a586535bf4d (owner Sue Smith)
+2026-12-01 16:36:43,382 INFO    consumer.storage - Stored widget e4a85c63-eec5-429f-9e5c-4a586535bf4d in DynamoDB table widgets
+2026-12-01 16:37:04,253 INFO    consumer.loop - No requests for 20.0s; stopping
+2026-12-01 16:37:04,254 INFO    consumer.loop - Consumer stopped: 51 processed, 0 failed
